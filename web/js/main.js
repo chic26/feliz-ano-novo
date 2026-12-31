@@ -8,8 +8,6 @@
 
   const welcomeOverlay = document.getElementById('welcome-overlay');
   const hudBar = document.getElementById('hud-bar');
-  const musicWidget = document.getElementById('music-widget');
-  const musicStatus = document.getElementById('music-status');
   const engineBadge = document.getElementById('engine-badge');
   const timeReadout = document.getElementById('time-readout');
   const progressFill = document.getElementById('progress-fill');
@@ -66,14 +64,12 @@
   }
 
   const engine = await window.TributeEngineBridge.loadEngine(viewW, viewH);
-  engineBadge.textContent = engine.label;
+  if (engineBadge) engineBadge.textContent = engine.label;
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
 
   const stage = new window.MediaStage(config.scenes);
-  const music = new window.YouTubeMusicController(config.music, (txt) => {
-    musicStatus.textContent = txt;
-  });
+  const music = new window.LocalMusicController(config.music);
 
   // Renderizador acelerado por composição aditiva ('lighter') de fogos, flores e estrelas
   function renderParticles(state) {
@@ -175,7 +171,6 @@
     finishedNotified = false;
     welcomeOverlay.classList.add('fade-out');
     hudBar.classList.remove('hidden');
-    musicWidget.classList.remove('hidden');
     btnPlayPause.textContent = '⏸ Pausar';
     engine.restart();
     stage.reset();
@@ -208,11 +203,36 @@
     btnMute.textContent = isMuted ? '🔇 Mudo' : '🔊 Som';
   });
 
-  btnFullscreen.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
+  // Tela cheia: funciona no Android e Desktop; oculta no iPhone (iOS Safari não suporta
+  // requestFullscreen em elementos HTML) para não exibir botão sem função.
+  if (btnFullscreen) {
+    const rootEl = document.documentElement;
+    const isIPhone = /iPhone|iPod/i.test(navigator.userAgent);
+    const requestFs = rootEl.requestFullscreen || rootEl.webkitRequestFullscreen;
+    const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+    const fsSupported = !isIPhone && Boolean(
+      requestFs && (document.fullscreenEnabled || document.webkitFullscreenEnabled)
+    );
+
+    if (!fsSupported) {
+      btnFullscreen.style.display = 'none';
     } else {
-      document.exitFullscreen?.().catch(() => {});
+      const syncFsLabel = () => {
+        const activeFs = document.fullscreenElement || document.webkitFullscreenElement;
+        btnFullscreen.textContent = activeFs ? '✕ Sair' : '⛶ Tela Cheia';
+      };
+      btnFullscreen.addEventListener('click', () => {
+        const activeFs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!activeFs) {
+          const req = requestFs.call(rootEl);
+          if (req && typeof req.catch === 'function') req.catch(() => {});
+        } else if (exitFs) {
+          const ex = exitFs.call(document);
+          if (ex && typeof ex.catch === 'function') ex.catch(() => {});
+        }
+      });
+      document.addEventListener('fullscreenchange', syncFsLabel);
+      document.addEventListener('webkitfullscreenchange', syncFsLabel);
     }
-  });
+  }
 })();

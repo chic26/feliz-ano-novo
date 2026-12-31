@@ -2,9 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Feliz Ano Novo 2027 • Francisco Gambarra → Tiago Sarmento</title>
-  <meta name="description" content="Homenagem especial de Feliz Ano Novo 2027 em C++20/WebAssembly com memórias do Vale dos Dinossauros em Sousa (PB), de Francisco Gambarra e família para Tiago Sarmento e família." />
+  <meta name="description" content="Homenagem especial de Feliz Ano Novo 2027 — Um novo tempo vivido somente pela Fé. De Francisco Gambarra e família para Tiago Sarmento e família." />
+  <!-- Prévia automática para WhatsApp / redes sociais (URL absoluta injetada pelo GitHub Actions) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Feliz Ano Novo 2027 • Somente pela Fé" />
+  <meta property="og:description" content="Um novo tempo vivido somente pela Fé. Homenagem especial de Francisco Gambarra e família para Tiago Sarmento e família." />
+  <meta property="og:url" content="./" />
+  <meta property="og:image" content="./assets/media/og-preview-2027.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Feliz Ano Novo 2027 • Somente pela Fé" />
+  <meta name="twitter:description" content="Um novo tempo vivido somente pela Fé. De Francisco Gambarra e família para Tiago Sarmento e família." />
+  <meta name="twitter:image" content="./assets/media/og-preview-2027.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
@@ -61,20 +78,9 @@
     <p id="caption-sub" class="caption-sub"></p>
   </footer>
 
-  <!-- Player do YouTube (miniatura discreta para garantir compatibilidade total de áudio) -->
-  <aside id="music-widget" class="music-widget hidden" aria-label="Música de Ano Novo">
-    <div id="yt-player-slot" class="yt-player-slot"></div>
-    <div class="music-meta">
-      <span class="music-note">♪ Trilha 2027 (3 min)</span>
-      <span id="music-status" class="music-status">Conectando…</span>
-      <a href="https://youtu.be/70jzXITHH2w" target="_blank" rel="noopener noreferrer" class="music-link">Abrir no YouTube</a>
-    </div>
-  </aside>
-
   <!-- Barra superior discreta com progresso e controles -->
   <header id="hud-bar" class="hud-bar hidden">
     <div class="hud-left">
-      <span id="engine-badge" class="engine-badge">Motor C++20</span>
       <span id="time-readout" class="time-readout">00:00 / 03:00</span>
     </div>
     <div class="hud-controls">
@@ -121,7 +127,7 @@
   <!-- Scripts (sem bundler obrigatório: funciona direto no GitHub Pages!) -->
   <script src="./build/feliz2027.js" onerror="window.__WASM_LOAD_FAILED__ = true;"></script>
   <script src="./js/engine-bridge.js"></script>
-  <script src="./js/youtube-sync.js"></script>
+  <script src="./js/audio-player.js"></script>
   <script src="./js/media-stage.js"></script>
   <script src="./js/main.js"></script>
 </body>

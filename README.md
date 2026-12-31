@@ -6,7 +6,7 @@ Site comemorativo cinematográfico criado para celebrar a chegada de **2027**:
 - **Para:** Tiago Sarmento e família
 - **Cenário:** Vale dos Dinossauros — Sousa, Paraíba
 - **Duração:** Exatamente **3 minutos (180 segundos)** sincronizados à música de Ano Novo
-- **Música:** [Adeus Ano Velho Feliz Ano Novo 2027 (YouTube)](https://youtu.be/70jzXITHH2w?is=LWPylfnI6U5UhZ1E)
+- **Música:** MP3 local embutido (`web/assets/audio/musica.mp3` — *Santo Pra Sempre*, trecho de 3 minutos com *fade-out* suave)
 - **Motor Gráfico:** C++20 compilado para **WebAssembly** (via Emscripten) + composição aditiva luminosa em 60+ FPS (fogos de artifício multiestágio, flores de luz em espiral áurea e poeira estelar)
 
 ---
@@ -63,7 +63,7 @@ feliz-ano-novo-2027/
     ├── css/style.css                    # Visual cinematográfico ouro champanhe / azul-noite
     ├── js/
     │   ├── engine-bridge.js             # Ponte WASM zero-copy + espelho local automático
-    │   ├── youtube-sync.js              # Player YouTube (3 min) + fallback Web Audio
+    │   ├── audio-player.js              # Player MP3 HTML5 (iPhone/Android) + fallback Web Audio
     │   ├── media-stage.js               # Palco Ken Burns + crossfade de fotos e vídeos
     │   └── main.js                      # Orquestração 1-clique
     ├── config/tribute_config.json       # Configuração carregada pelo navegador
@@ -86,3 +86,8 @@ make native
 # Compilar WebAssembly localmente (se tiver Emscripten instalado)
 make wasm
 ```
+
+## Prévia de imagem no WhatsApp (`og:image`)
+
+O `web/index.html` já está configurado com tags Open Graph (`og:image`) e o workflow `.github/workflows/deploy-pages.yml` preenche automaticamente a URL absoluta do GitHub Pages na hora de publicar.
+Basta salvar a imagem de capa em `web/assets/media/og-preview-2027.jpg` antes de enviar ao GitHub.

@@ -7,11 +7,12 @@
   "year": 2027,
   "durationSec": 180,
   "music": {
-    "youtubeUrl": "https://youtu.be/70jzXITHH2w?is=LWPylfnI6U5UhZ1E",
-    "youtubeVideoId": "70jzXITHH2w",
-    "title": "Adeus Ano Velho Feliz Ano Novo 2027",
+    "localSrc": "./assets/audio/musica.mp3",
+    "title": "Santo Pra Sempre (Fernandinho) — Trecho 3 min",
     "startSec": 0,
-    "endSec": 180
+    "endSec": 180,
+    "volume": 0.9,
+    "loop": false
   },
   "scenes": [
     {
