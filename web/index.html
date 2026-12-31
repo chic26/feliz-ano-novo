@@ -3,16 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Feliz Ano Novo 2027 • Francisco Gambarra → Tiago Sarmento</title>
-  <meta name="description" content="Homenagem especial de Feliz Ano Novo 2027 — Um novo tempo vivido somente pela Fé. De Francisco Gambarra e família para Tiago Sarmento e família." />
+  <title>Feliz Ano Novo 2027 • Gerar Homenagem</title>
+  <meta name="description" content="Homenagem especial de Feliz Ano Novo 2027 — Um novo tempo vivido somente pela Fé. Uma homenagem de Francisco Gambarra e família." />
+  <meta name="theme-color" content="#040713" />
+  <link rel="icon" type="image/png" href="./assets/media/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/media/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <!-- Compatibilidade: links antigos com ?para=... abrem direto a página automática homenagem.html -->
+  <script>
+    (function () {
+      var sp = new URLSearchParams(window.location.search);
+      if (sp.has('para') || sp.has('auto')) {
+        window.location.replace('./homenagem.html' + window.location.search);
+      }
+    })();
+  </script>
   <!-- Prévia automática para WhatsApp / redes sociais (URL absoluta injetada pelo GitHub Actions) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="Feliz Ano Novo 2027 • Somente pela Fé" />
-  <meta property="og:description" content="Um novo tempo vivido somente pela Fé. Homenagem especial de Francisco Gambarra e família para Tiago Sarmento e família." />
+  <meta property="og:description" content="Um novo tempo vivido somente pela Fé. Uma homenagem especial de Francisco Gambarra e família." />
   <meta property="og:url" content="./" />
   <meta property="og:image" content="./assets/media/og-preview-2027.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -20,115 +30,539 @@
   <meta property="og:image:height" content="720" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Feliz Ano Novo 2027 • Somente pela Fé" />
-  <meta name="twitter:description" content="Um novo tempo vivido somente pela Fé. De Francisco Gambarra e família para Tiago Sarmento e família." />
+  <meta name="twitter:description" content="Um novo tempo vivido somente pela Fé. Uma homenagem especial de Francisco Gambarra e família." />
   <meta name="twitter:image" content="./assets/media/og-preview-2027.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #040713;
+      --gold-1: #ffe8a3;
+      --gold-2: #f4c152;
+      --gold-3: #c98e25;
+      --pearl: #faf6eb;
+      --muted: rgba(250, 246, 235, 0.76);
+      --border: rgba(244, 193, 82, 0.34);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      color: var(--pearl);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(244, 193, 82, 0.16), transparent 52%),
+        radial-gradient(ellipse at 85% 25%, rgba(64, 134, 214, 0.16), transparent 54%),
+        linear-gradient(180deg, #030612 0%, #09132c 55%, #040713 100%);
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 620px;
+      padding: 32px 26px 28px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(13, 22, 48, 0.92), rgba(6, 10, 24, 0.96));
+      border: 1.5px solid rgba(244, 193, 82, 0.44);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.72),
+        0 0 48px rgba(244, 193, 82, 0.14),
+        inset 0 1px 0 rgba(255, 242, 204, 0.3);
+    }
+
+    .cover-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(244, 193, 82, 0.36);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 193, 82, 0.32);
+      background: rgba(244, 193, 82, 0.1);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.45rem, 4.4vw, 2rem);
+      font-weight: 700;
+      color: #fff8e6;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-1);
+      margin-bottom: 7px;
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--pearl);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .preset-btn span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 400;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--gold-2);
+      background: rgba(244, 193, 82, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .preset-btn.active {
+      border-color: var(--gold-2);
+      background: rgba(244, 193, 82, 0.2);
+      box-shadow: 0 0 0 1px rgba(244, 193, 82, 0.35);
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field input[type="text"],
+    .field input[type="tel"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 193, 82, 0.35);
+      background: rgba(4, 8, 20, 0.78);
+      color: var(--pearl);
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--gold-2);
+      box-shadow: 0 0 0 3px rgba(244, 193, 82, 0.18);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 10px 0;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+    }
+
+    .toggle-row input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: #f4c152;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .toggle-row strong {
+      display: block;
+      font-size: 0.87rem;
+      color: var(--pearl);
+      margin-bottom: 2px;
+    }
+
+    .toggle-row small {
+      display: block;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .preview-box {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(3, 6, 16, 0.78);
+      border: 1px dashed rgba(244, 193, 82, 0.4);
+      margin: 16px 0 18px;
+    }
+
+    .preview-dedication {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--pearl);
+      margin-bottom: 8px;
+    }
+
+    .preview-dedication strong {
+      color: var(--gold-1);
+    }
+
+    .preview-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: rgba(255, 232, 163, 0.88);
+      word-break: break-all;
+      background: rgba(244, 193, 82, 0.08);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-wa {
+      color: #062111;
+      background: linear-gradient(135deg, #5bf095 0%, #25d366 100%);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.34);
+    }
+
+    .btn-wa:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.04em;
+      color: #1f1402;
+      background: linear-gradient(135deg, #fff3c4 0%, #f5c14d 45%, #d99420 100%);
+      box-shadow: 0 10px 24px rgba(244, 193, 82, 0.32);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-ghost {
+      color: var(--gold-1);
+      background: rgba(244, 193, 82, 0.1);
+      border: 1px solid rgba(244, 193, 82, 0.38);
+    }
+
+    .btn-ghost:hover { background: rgba(244, 193, 82, 0.18); }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .panel { padding: 24px 16px 22px; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .local-note {
+      margin-top: 14px;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      color: rgba(255, 224, 140, 0.88);
+      background: rgba(244, 193, 82, 0.08);
+      border: 1px solid rgba(244, 193, 82, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: none;
+    }
+
+    .local-note.show { display: block; }
+
+    .status {
+      min-height: 20px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffe8a3;
+    }
+  </style>
 </head>
 <body>
-  <!-- Fundo cinematográfico com luzes auroras -->
-  <div class="sky-backdrop" aria-hidden="true"></div>
-
-  <!-- Palco de fotos e vídeos do Vale dos Dinossauros -->
-  <main id="media-stage" class="media-stage" aria-live="polite">
-    <div id="layer-a" class="media-layer"></div>
-    <div id="layer-b" class="media-layer"></div>
-    <div class="vignette-overlay"></div>
-    <div class="cinema-frame"></div>
-  </main>
-
-  <!-- Canvas de fogos, flores luminosas e estrelas (alimentado pelo motor C++20/WASM) -->
-  <canvas id="fx-canvas" class="fx-canvas"></canvas>
-
-  <!-- Cartão de Abertura dentro da sequência (Cena 0: 0s - 14s) -->
-  <section id="title-card-layer" class="story-card hidden">
-    <p class="story-kicker">Sousa, Paraíba • Vale dos Dinossauros</p>
-    <h1 class="story-year">2027</h1>
-    <h2 class="story-script">Feliz Ano Novo</h2>
-    <p class="story-dedication">
-      De <strong>Francisco Gambarra e família</strong><br />
-      para <strong>Tiago Sarmento e família</strong>
+  <main class="panel">
+    <img class="cover-thumb" src="./assets/media/og-preview-2027.jpg" alt="Feliz Ano Novo 2027 — Um novo tempo vivido somente pela Fé" />
+    <span class="pill">✦ Painel Gerador 2027 ✦</span>
+    <h1>Para quem você quer mandar?</h1>
+    <p class="lead">
+      Escolha o destinatário aqui e envie o link gerado. Ele abre uma <strong>segunda página exclusiva</strong>
+      (<code>homenagem.html</code>) que roda automaticamente, <strong>sem barras nem menus</strong>,
+      com a música <em>Santo Pra Sempre</em> (3 min), e ao final leva de volta para o <strong>WhatsApp</strong>.
     </p>
-  </section>
 
-  <!-- Cartão do Grande Final (Cena 15: 162s - 180s) -->
-  <section id="finale-card-layer" class="story-card hidden">
-    <p class="story-kicker">Com todo o nosso carinho e gratidão</p>
-    <h1 class="story-year finale-glow">Feliz 2027!</h1>
-    <p class="story-wishes">
-      Que o novo ano traga saúde, paz, luz, proteção divina,<br />
-      alegrias em família e flores em cada novo caminho.
-    </p>
-    <div class="story-signatures">
-      <span>De: <strong>Francisco Gambarra e família</strong></span>
-      <span class="dot">•</span>
-      <span>Para: <strong>Tiago Sarmento e família</strong></span>
-    </div>
-    <button id="btn-finale-replay" class="btn-gold btn-small" type="button">
-      ↺ Assistir Novamente (3 min)
-    </button>
-  </section>
-
-  <!-- Legenda cinematográfica inferior -->
-  <footer id="caption-bar" class="caption-bar hidden">
-    <span id="caption-act" class="caption-act"></span>
-    <p id="caption-main" class="caption-main"></p>
-    <p id="caption-sub" class="caption-sub"></p>
-  </footer>
-
-  <!-- Barra superior discreta com progresso e controles -->
-  <header id="hud-bar" class="hud-bar hidden">
-    <div class="hud-left">
-      <span id="time-readout" class="time-readout">00:00 / 03:00</span>
-    </div>
-    <div class="hud-controls">
-      <button id="btn-play-pause" class="hud-btn" type="button" title="Pausar ou Retomar">⏸ Pausar</button>
-      <button id="btn-mute" class="hud-btn" type="button" title="Ativar ou Silenciar Áudio">🔊 Som</button>
-      <button id="btn-fullscreen" class="hud-btn" type="button" title="Tela Cheia">⛶ Tela Cheia</button>
-      <button id="btn-restart" class="hud-btn" type="button" title="Reiniciar do Zero">↺ Reiniciar</button>
-    </div>
-    <div class="progress-track">
-      <div id="progress-fill" class="progress-fill"></div>
-    </div>
-  </header>
-
-  <!-- TELA INICIAL AUTOMÁTICA: UM ÚNICO BOTÃO PARA NÃO TER DÚVIDA -->
-  <section id="welcome-overlay" class="welcome-overlay">
-    <div class="welcome-card">
-      <span class="welcome-pill">✦ Homenagem Especial de Réveillon ✦</span>
-      <h1 class="welcome-title">Feliz Ano Novo <span>2027</span></h1>
-      <p class="welcome-names">
-        De <strong>Francisco Gambarra e família</strong><br />
-        para <strong>Tiago Sarmento e família</strong>
-      </p>
-      <p class="welcome-desc">
-        Uma experiência automática de <strong>3 minutos</strong> com as fotos e vídeos
-        do <strong>Vale dos Dinossauros (Sousa, PB)</strong>, fogos dourados e flores de luz
-        ao som da música de Ano Novo.
-      </p>
-
-      <button id="btn-start-auto" class="btn-gold btn-hero" type="button">
-        <span class="btn-shine" aria-hidden="true"></span>
-        ▶ INICIAR HOMENAGEM 2027
+    <span class="section-label">Escolhas rápidas</span>
+    <div class="presets">
+      <button type="button" class="preset-btn active" data-recipient="Igreja Nova Dimensão" data-semfotos="1">
+        ⛪ Igreja Nova Dimensão
+        <span>Só paisagens do Vale (sem fotos de família)</span>
       </button>
+      <button type="button" class="preset-btn" data-recipient="Tiago Sarmento e família" data-semfotos="0">
+        👨‍👩‍👧‍👦 Tiago Sarmento e família
+        <span>Inclui as fotos e vídeo de família</span>
+      </button>
+    </div>
 
-      <div class="welcome-tip">
-        <span>👆 Basta clicar no botão acima — música, vídeos e fogos começam juntos!</span>
-        <span class="welcome-subtip">Durante a apresentação, clique em qualquer lugar da tela para lançar flores luminosas.</span>
+    <div class="field">
+      <label class="section-label" for="input-recipient">Para (qualquer nome ou grupo)</label>
+      <input id="input-recipient" type="text" maxlength="80" value="Igreja Nova Dimensão" placeholder="Ex.: Igreja Nova Dimensão" />
+    </div>
+
+    <div class="field">
+      <label class="section-label" for="input-sender">De (quem está enviando)</label>
+      <input id="input-sender" type="text" maxlength="80" value="Francisco Gambarra e família" placeholder="Ex.: Francisco Gambarra e família" />
+    </div>
+
+    <div class="field">
+      <label class="section-label" for="input-tel">Seu WhatsApp para retorno no final (opcional)</label>
+      <input id="input-tel" type="tel" maxlength="20" inputmode="tel" placeholder="Ex.: 83 99999-9999" />
+      <span class="field-hint">Se preencher, o botão final abre direto a conversa com você no WhatsApp. Se deixar vazio, abre a tela principal do WhatsApp.</span>
+    </div>
+
+    <label class="toggle-row" for="chk-semfotos">
+      <input id="chk-semfotos" type="checkbox" checked />
+      <span>
+        <strong>Usar apenas paisagens (sem fotos/vídeo de família)</strong>
+        <small>Recomendado ao enviar para uma igreja ou grupo: troca as duas cenas pessoais da ponte por paisagens do Vale dos Dinossauros.</small>
+      </span>
+    </label>
+
+    <label class="toggle-row" for="chk-wa-return">
+      <input id="chk-wa-return" type="checkbox" checked />
+      <span>
+        <strong>Voltar para o WhatsApp ao final dos 3 minutos</strong>
+        <small>Tenta encerrar automaticamente se permitido e exibe o retorno direto ao WhatsApp assim que a música termina.</small>
+      </span>
+    </label>
+
+    <div class="preview-box">
+      <p class="preview-dedication">
+        Homenagem: De <strong id="prev-sender"></strong> para <strong id="prev-recipient"></strong>
+      </p>
+      <div id="prev-url" class="preview-url"></div>
+    </div>
+
+    <div class="actions">
+      <a id="btn-whatsapp" class="btn btn-wa" href="https://wa.me/" target="_blank" rel="noopener">
+        💬 Gerar e Enviar no WhatsApp
+      </a>
+      <div class="row-2">
+        <a id="btn-open" class="btn btn-primary" href="./homenagem.html" target="_blank" rel="noopener">
+          ▶ Testar Homenagem
+        </a>
+        <button id="btn-copy" type="button" class="btn btn-ghost">📋 Copiar Link</button>
       </div>
     </div>
-  </section>
 
-  <!-- Toast sutil para interações -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
 
-  <!-- Scripts (sem bundler obrigatório: funciona direto no GitHub Pages!) -->
-  <script src="./build/feliz2027.js" onerror="window.__WASM_LOAD_FAILED__ = true;"></script>
-  <script src="./js/engine-bridge.js"></script>
-  <script src="./js/audio-player.js"></script>
-  <script src="./js/media-stage.js"></script>
-  <script src="./js/main.js"></script>
+    <div id="local-note" class="local-note">
+      <strong>Aviso de teste local:</strong> você abriu o painel no computador. Publique no GitHub Pages
+      e acesse este endereço publicado para que o link enviado no WhatsApp funcione em qualquer celular.
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DEFAULT_SENDER = 'Francisco Gambarra e família';
+      const DEFAULT_RECIPIENT = 'Tiago Sarmento e família';
+
+      const inputRecipient = document.getElementById('input-recipient');
+      const inputSender = document.getElementById('input-sender');
+      const inputTel = document.getElementById('input-tel');
+      const chkSemFotos = document.getElementById('chk-semfotos');
+      const chkWaReturn = document.getElementById('chk-wa-return');
+      const prevSender = document.getElementById('prev-sender');
+      const prevRecipient = document.getElementById('prev-recipient');
+      const prevUrl = document.getElementById('prev-url');
+      const btnOpen = document.getElementById('btn-open');
+      const btnCopy = document.getElementById('btn-copy');
+      const btnWhatsapp = document.getElementById('btn-whatsapp');
+      const statusEl = document.getElementById('status');
+      const localNote = document.getElementById('local-note');
+      const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+
+      const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+      if (isLocal) localNote.classList.add('show');
+
+      try {
+        const savedTel = localStorage.getItem('fan2027_tel');
+        if (savedTel) inputTel.value = savedTel;
+      } catch (e) {}
+
+      function getBaseDirUrl() {
+        const cleanHref = location.href.split('?')[0].split('#')[0];
+        return cleanHref.replace(/[^/]*$/, '');
+      }
+
+      function clean(val) {
+        return (val || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function normalizePhoneBR(raw) {
+        const digits = (raw || '').replace(/\D+/g, '');
+        if (!digits) return '';
+        if (digits.length === 10 || digits.length === 11) return '55' + digits;
+        if (digits.length >= 12 && digits.length <= 15) return digits;
+        return '';
+      }
+
+      function buildUrl() {
+        const rec = clean(inputRecipient.value) || DEFAULT_RECIPIENT;
+        const snd = clean(inputSender.value) || DEFAULT_SENDER;
+        const tel = normalizePhoneBR(inputTel.value);
+        const params = new URLSearchParams();
+        params.set('para', rec);
+        if (snd !== DEFAULT_SENDER) params.set('de', snd);
+        if (chkSemFotos.checked) params.set('semfotos', '1');
+        if (!chkWaReturn.checked) params.set('wa', '0');
+        if (tel && chkWaReturn.checked) params.set('tel', tel);
+
+        return {
+          rec,
+          snd,
+          fullUrl: `${getBaseDirUrl()}homenagem.html?${params.toString()}`,
+          relativeUrl: `./homenagem.html?${params.toString()}`
+        };
+      }
+
+      function syncPresets(rec) {
+        presetBtns.forEach((btn) => {
+          btn.classList.toggle('active', clean(btn.dataset.recipient).toLowerCase() === rec.toLowerCase());
+        });
+      }
+
+      function update() {
+        const { rec, snd, fullUrl, relativeUrl } = buildUrl();
+        prevSender.textContent = snd;
+        prevRecipient.textContent = rec;
+        prevUrl.textContent = fullUrl;
+        btnOpen.href = relativeUrl;
+        syncPresets(rec);
+
+        const waMsg = `✨ Feliz Ano Novo 2027! Preparei uma homenagem especial para ${rec}. Um novo tempo vivido somente pela Fé!\n\n${fullUrl}`;
+        btnWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          inputRecipient.value = btn.dataset.recipient || '';
+          chkSemFotos.checked = btn.dataset.semfotos === '1';
+          update();
+          statusEl.textContent = '';
+        });
+      });
+
+      inputRecipient.addEventListener('input', update);
+      inputSender.addEventListener('input', update);
+      inputTel.addEventListener('input', () => {
+        try { localStorage.setItem('fan2027_tel', inputTel.value.trim()); } catch (e) {}
+        update();
+      });
+      chkSemFotos.addEventListener('change', update);
+      chkWaReturn.addEventListener('change', update);
+
+      btnCopy.addEventListener('click', async () => {
+        const { fullUrl } = buildUrl();
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(fullUrl);
+            copied = true;
+          } catch (e) {}
+        }
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = fullUrl;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { copied = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        statusEl.textContent = copied
+          ? 'Link automático copiado! Cole no WhatsApp para enviar.'
+          : 'Não foi possível copiar automaticamente — copie o link acima.';
+      });
+
+      update();
+    })();
+  </script>
 </body>
 </html>

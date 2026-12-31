@@ -1,0 +1,29 @@
+{
+  "name": "Feliz Ano Novo 2027 • Somente pela Fé",
+  "short_name": "Ano Novo 2027",
+  "description": "Homenagem automática de Feliz Ano Novo 2027.",
+  "start_url": "./homenagem.html",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#040713",
+  "theme_color": "#040713",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./assets/media/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/media/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

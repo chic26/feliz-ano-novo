@@ -1,93 +1,32 @@
-# 🎆 Feliz Ano Novo 2027 — Homenagem C++20 & WebAssembly
+# 🎆 Feliz Ano Novo 2027 — Painel Gerador + Homenagem Automática
 
-Site comemorativo cinematográfico criado para celebrar a chegada de **2027**:
+Projeto completo em **2 páginas** prontas para publicar no GitHub Pages:
 
-- **De:** Francisco Gambarra e família
-- **Para:** Tiago Sarmento e família
-- **Cenário:** Vale dos Dinossauros — Sousa, Paraíba
-- **Duração:** Exatamente **3 minutos (180 segundos)** sincronizados à música de Ano Novo
-- **Música:** MP3 local embutido (`web/assets/audio/musica.mp3` — *Santo Pra Sempre*, trecho de 3 minutos com *fade-out* suave)
-- **Motor Gráfico:** C++20 compilado para **WebAssembly** (via Emscripten) + composição aditiva luminosa em 60+ FPS (fogos de artifício multiestágio, flores de luz em espiral áurea e poeira estelar)
+1. **`web/index.html` (Site 1 — Painel Gerador):** você entra, escolhe **Igreja Nova Dimensão**, **Tiago Sarmento e família** ou qualquer outro nome, define se quer usar apenas paisagens (`semfotos=1`), informa opcionalmente o seu WhatsApp para retorno, e gera o link ou envia direto no WhatsApp.
+2. **`web/homenagem.html` (Site 2 — Homenagem Automática):** link enviado para a pessoa. Abre sem barras nem botões, tenta iniciar a música (*Santo Pra Sempre*, 3 minutos) e os fogos automaticamente (exibindo apenas um `▶` discreto se o navegador bloquear o som automático), entra em tela cheia ao tocar quando suportado pelo aparelho (Android/PC) e, ao final dos 3 minutos, oferece o retorno direto para o **WhatsApp**.
 
----
+- **Capa incluída:** `web/assets/media/og-preview-2027.jpg` (1280×720, arte *"Somente pela Fé"* sem figuras humanas/santos).
+- **Ícones PWA incluídos:** `web/assets/media/icon-192.png`, `icon-512.png` e `web/manifest.webmanifest` (`display: fullscreen`).
+- **Música incluída:** `web/assets/audio/musica.mp3` (*Santo Pra Sempre*, trecho de 3 minutos com *fade-out* suave).
+- **Motor Gráfico:** C++20 compilado para **WebAssembly** no GitHub Actions + espelho local automático.
 
-## 🚀 Como usar sem complicação (1 clique)
+## 🚀 Publicar no GitHub Pages (1 comando)
 
-### Opção 1 — Testar agora no seu computador
-- **Windows:** dê um duplo clique em **`ABRIR_SITE.bat`**
-- **Linux / macOS:** execute `chmod +x abrir_site.sh && ./abrir_site.sh`
-- No navegador, clique no botão dourado único **`▶ INICIAR HOMENAGEM 2027`**.
+1. Extraia o `.zip` e crie um repositório vazio no GitHub.
+2. Execute **`publicar_github.bat`** (Windows) ou `./publicar_github.sh` (Linux/macOS) e cole a URL do repositório.
+3. No GitHub, ative **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. Aguarde ~2 minutos e abra:
+   - **Seu painel:** `https://SEU_USUARIO.github.io/SEU_REPOSITORIO/`
+   - **Exemplo gerado para a Igreja:** `https://SEU_USUARIO.github.io/SEU_REPOSITORIO/homenagem.html?para=Igreja+Nova+Dimens%C3%A3o&semfotos=1`
+   - **Exemplo gerado para Tiago:** `https://SEU_USUARIO.github.io/SEU_REPOSITORIO/homenagem.html?para=Tiago+Sarmento+e+fam%C3%ADlia`
 
-### Opção 2 — Colocar no ar no GitHub Pages (com C++20/WASM compilado automaticamente!)
-1. Crie um repositório vazio no GitHub (por exemplo, `feliz-ano-novo-2027`).
-2. Execute **`publicar_github.bat`** (Windows) ou `./publicar_github.sh` (Linux/macOS) e cole o link do repositório.
-3. No GitHub, abra **Settings → Pages → Build and deployment → Source** e escolha **GitHub Actions**.
-4. O workflow em `.github/workflows/deploy-pages.yml` vai automaticamente:
-   - Compilar e rodar os testes unitários em **C++20** (`g++`)
-   - Compilar o motor gráfico em **WebAssembly** (`feliz2027.js` + `feliz2027.wasm`) via Emscripten
-   - Publicar tudo no link do GitHub Pages para enviar direto para Tiago Sarmento e família!
+## 💻 Testar no computador
 
----
+- **Windows:** duplo clique em `ABRIR_SITE.bat`
+- **Linux / macOS:** `chmod +x abrir_site.sh && ./abrir_site.sh`
 
-## 🎵 Quer trocar qual trecho de 3 minutos da música toca?
+## ℹ️ Sobre limites naturais de navegadores
 
-Como o vídeo do YouTube tem **1h 34m 18s**, o site vem configurado para tocar automaticamente do `00:00` ao `03:00`.
-Você pode escolher qualquer outro trecho de 3 minutos de duas formas:
-
-1. **Pelo próprio link do site (mais rápido!):** adicione `?t=SEGUNDOS` ao final do endereço. Exemplo: `?t=300` toca de `05:00` até `08:00`.
-2. **Fixo no código:** altere `"startSec"` e `"endSec"` em `web/config/tribute_config.json` (e em `config/tribute_config.json`).
-
----
-
-## 🏗 Arquitetura Profissional
-
-```text
-feliz-ano-novo-2027/
-├── .github/workflows/deploy-pages.yml   # CI/CD: testes C++20 + build WASM + deploy Pages
-├── CMakeLists.txt                       # Build CMake (nativo + Emscripten/WebAssembly)
-├── Makefile                             # Atalhos make test / make native / make wasm
-├── config/tribute_config.json           # Metadados, música e roteiro das 16 cenas
-├── include/
-│   ├── core/                            # Math, Config (180s), Timeline
-│   ├── graphics/                        # ColorPalette, ParticleSystem (fogos & flores)
-│   └── app/                             # TributeEngine (orquestrador)
-├── src/
-│   ├── core/Timeline.cpp                # Sequenciador de 16 cenas e curva Ken Burns
-│   ├── graphics/ParticleSystem.cpp      # Pool fixo de 1800 partículas (zero alocação por quadro)
-│   ├── app/TributeEngine.cpp            # Controle automático + interatividade
-│   ├── app/main_wasm.cpp                # API C ABI exportada para WebAssembly (HEAPF32)
-│   └── main_native.cpp                  # Simulador nativo de 10.801 quadros (180s @ 60 FPS)
-├── tests/test_engine.cpp                # Testes unitários C++20
-└── web/
-    ├── index.html                       # Interface automática com botão único
-    ├── css/style.css                    # Visual cinematográfico ouro champanhe / azul-noite
-    ├── js/
-    │   ├── engine-bridge.js             # Ponte WASM zero-copy + espelho local automático
-    │   ├── audio-player.js              # Player MP3 HTML5 (iPhone/Android) + fallback Web Audio
-    │   ├── media-stage.js               # Palco Ken Burns + crossfade de fotos e vídeos
-    │   └── main.js                      # Orquestração 1-clique
-    ├── config/tribute_config.json       # Configuração carregada pelo navegador
-    ├── build/                           # Saída automática do Emscripten (.js + .wasm)
-    └── assets/media/
-        ├── fotos/                       # As 5 fotos originais de Sousa/Vale dos Dinossauros
-        ├── destaques/                   # 8 quadros curados dos vídeos
-        └── videos/                      # 5 clipes WebM (VP8) leves e compatíveis
-```
-
----
-
-## 🛠 Compilar e testar manualmente (opcional)
-
-```bash
-# Testes unitários e simulação nativa de 3 minutos em C++20
-make test
-make native
-
-# Compilar WebAssembly localmente (se tiver Emscripten instalado)
-make wasm
-```
-
-## Prévia de imagem no WhatsApp (`og:image`)
-
-O `web/index.html` já está configurado com tags Open Graph (`og:image`) e o workflow `.github/workflows/deploy-pages.yml` preenche automaticamente a URL absoluta do GitHub Pages na hora de publicar.
-Basta salvar a imagem de capa em `web/assets/media/og-preview-2027.jpg` antes de enviar ao GitHub.
+Por regras de segurança do Safari (iPhone) e Chrome (Android/PC):
+- Um link de navegador comum não pode burlar o primeiro toque para áudio com som nem ocultar à força a barra de endereço antes do toque do usuário. Em `homenagem.html`, caso o autoplay com som seja bloqueado, aparece somente um `▶` minimalista sobre os fogos ao vivo, e o toque já ativa som e tela cheia (Android/PC).
+- Da mesma forma, um site comum não pode fechar sozinho o navegador e pular de volta ao WhatsApp sem um toque do usuário no final (exceto quando aberto via `window.open`). Ao final dos 3 minutos, a página tenta fechar automaticamente se permitido e exibe o botão direto **Voltar para o WhatsApp** (que já abre sua conversa se você preencher o seu número no painel).

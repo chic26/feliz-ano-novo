@@ -42,6 +42,38 @@
     return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   }
 
+  // Personalização dinâmica via link (?para=Nome&de=Remetente&semfotos=1)
+  const urlParams = new URLSearchParams(window.location.search);
+  const cleanParam = (val, maxLen = 80) =>
+    (val || '').replace(/\s+/g, ' ').trim().slice(0, maxLen);
+
+  const customRecipient = cleanParam(urlParams.get('para'));
+  const customSender = cleanParam(urlParams.get('de'));
+  const semFotosFlag = /^(1|true|sim|yes)$/i.test((urlParams.get('semfotos') || '').trim());
+  const chooserShortcut = document.getElementById('chooser-shortcut');
+  const finaleWishesEl = document.getElementById('finale-wishes');
+
+  function applyIdentity(senderName, recipientName) {
+    document.querySelectorAll('[data-role="sender"]').forEach((el) => {
+      el.textContent = senderName;
+    });
+    document.querySelectorAll('[data-role="recipient"]').forEach((el) => {
+      el.textContent = recipientName;
+    });
+    document.title = `Feliz Ano Novo 2027 • ${senderName} → ${recipientName}`;
+  }
+
+  // Oculta o atalho de escolha quando o link já vem personalizado para alguém
+  if (customRecipient && chooserShortcut) {
+    chooserShortcut.style.display = 'none';
+  }
+  if (customRecipient || customSender) {
+    applyIdentity(
+      customSender || 'Francisco Gambarra e família',
+      customRecipient || 'Tiago Sarmento e família'
+    );
+  }
+
   // Carrega configuração central
   let config;
   try {
@@ -67,6 +99,51 @@
   if (engineBadge) engineBadge.textContent = engine.label;
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
+
+  const effectiveSender = customSender || config.sender || 'Francisco Gambarra e família';
+  const effectiveRecipient = customRecipient || config.recipient || 'Tiago Sarmento e família';
+  const isGroupRecipient =
+    /\b(igreja|minist[eé]rio|comunidade|congrega[cç][aã]o|templo|par[oó]quia|assembleia|grupo|equipe|turma|irm[aã]os)\b/i.test(effectiveRecipient) &&
+    !/\bfam[ií]lia\b/i.test(effectiveRecipient);
+
+  applyIdentity(effectiveSender, effectiveRecipient);
+
+  if (isGroupRecipient && finaleWishesEl) {
+    finaleWishesEl.innerHTML =
+      'Que o novo ano traga saúde, paz, luz, proteção divina,<br />alegrias, comunhão e flores em cada novo caminho.';
+  }
+
+  // Atualiza legendas das cenas e troca cenas pessoais por paisagens quando semfotos=1
+  if (Array.isArray(config.scenes)) {
+    config.scenes = config.scenes.map((sc) => {
+      const next = Object.assign({}, sc);
+      if (next.index === 0) {
+        next.sub = `De ${effectiveSender} • Para ${effectiveRecipient}`;
+      } else if (next.index === 9 && isGroupRecipient) {
+        next.caption = 'Que nunca faltem flores no caminho de todos vocês';
+      } else if (next.index === 11 && semFotosFlag) {
+        next.type = 'photo';
+        next.src = './assets/media/destaques/cena_03_passarela_sol.jpg';
+        delete next.poster;
+        next.act = 'Vale dos Dinossauros — Sousa, PB';
+        next.caption = 'Caminhos de luz, esperança e novos começos';
+        next.sub = 'Paz, fé e alegria em 2027';
+      } else if (next.index === 12) {
+        if (semFotosFlag) {
+          next.src = './assets/media/destaques/cena_02_lajeado_trilhas.jpg';
+          next.act = 'Gratidão & União';
+        }
+        next.sub = `Para ${effectiveRecipient}`;
+      } else if (next.index === 13 && customSender) {
+        next.sub = `Com o carinho de ${effectiveSender}`;
+      } else if (next.index === 14 && isGroupRecipient) {
+        next.sub = 'Que Deus abençoe a vida de cada um de vocês!';
+      } else if (next.index === 15) {
+        next.sub = `Com carinho, ${effectiveSender} — para ${effectiveRecipient}`;
+      }
+      return next;
+    });
+  }
 
   const stage = new window.MediaStage(config.scenes);
   const music = new window.LocalMusicController(config.music);

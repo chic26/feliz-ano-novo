@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ano Novo 2027" />
+  <meta name="theme-color" content="#040713" />
+  <title>Feliz Ano Novo 2027 • Somente pela Fé</title>
+  <meta name="description" content="Um novo tempo vivido somente pela Fé. Uma homenagem especial de Francisco Gambarra e família." />
+  <link rel="icon" type="image/png" href="./assets/media/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/media/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <!-- Prévia automática para WhatsApp / redes sociais (URL absoluta injetada pelo GitHub Actions) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Feliz Ano Novo 2027 • Somente pela Fé" />
+  <meta property="og:description" content="Um novo tempo vivido somente pela Fé. Uma homenagem especial de Francisco Gambarra e família." />
+  <meta property="og:url" content="./homenagem.html" />
+  <meta property="og:image" content="./assets/media/og-preview-2027.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Feliz Ano Novo 2027 • Somente pela Fé" />
+  <meta name="twitter:description" content="Um novo tempo vivido somente pela Fé. Uma homenagem especial de Francisco Gambarra e família." />
+  <meta name="twitter:image" content="./assets/media/og-preview-2027.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/homenagem.css" />
+</head>
+<body class="cinema-pure">
+  <!-- Fundo cinematográfico -->
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <!-- Fio dourado discreto de progresso no topo (2px, zero texto, zero botões) -->
+  <div class="hairline-progress" aria-hidden="true">
+    <div id="progress-fill" class="progress-fill"></div>
+  </div>
+
+  <!-- Palco automático de fotos e vídeos -->
+  <main id="media-stage" class="media-stage" aria-live="polite">
+    <div id="layer-a" class="media-layer"></div>
+    <div id="layer-b" class="media-layer"></div>
+    <div class="vignette-overlay"></div>
+    <div class="cinema-frame"></div>
+  </main>
+
+  <!-- Fogos dourados, flores luminosas e estrelas (motor C++20/WASM) -->
+  <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+  <!-- Cartão de Abertura (Cena 0: 0s - 14s) -->
+  <section id="title-card-layer" class="story-card hidden">
+    <p class="story-kicker">Sousa, Paraíba • Vale dos Dinossauros</p>
+    <h1 class="story-year">2027</h1>
+    <h2 class="story-script">Feliz Ano Novo</h2>
+    <p class="story-dedication">
+      De <strong data-role="sender">Francisco Gambarra e família</strong><br />
+      para <strong data-role="recipient">Igreja Nova Dimensão</strong>
+    </p>
+  </section>
+
+  <!-- Cartão do Grande Final (Cena 15: 162s - 180s) + retorno ao WhatsApp ao término -->
+  <section id="finale-card-layer" class="story-card hidden">
+    <p class="story-kicker">Com todo o nosso carinho e gratidão</p>
+    <h1 class="story-year finale-glow">Feliz 2027!</h1>
+    <p id="finale-wishes" class="story-wishes">
+      Que o novo ano traga saúde, paz, luz, proteção divina,<br />
+      alegrias em família e flores em cada novo caminho.
+    </p>
+    <div class="story-signatures">
+      <span>De: <strong data-role="sender">Francisco Gambarra e família</strong></span>
+      <span class="dot">•</span>
+      <span>Para: <strong data-role="recipient">Igreja Nova Dimensão</strong></span>
+    </div>
+
+    <div id="end-actions" class="end-actions hidden">
+      <a id="btn-back-whatsapp" class="btn-wa-return" href="whatsapp://app">
+        💬 Voltar para o WhatsApp
+      </a>
+      <button id="btn-replay-minimal" class="btn-replay-minimal" type="button">
+        ↺ Assistir novamente
+      </button>
+    </div>
+  </section>
+
+  <!-- Legenda cinematográfica inferior -->
+  <footer id="caption-bar" class="caption-bar hidden">
+    <span id="caption-act" class="caption-act"></span>
+    <p id="caption-main" class="caption-main"></p>
+    <p id="caption-sub" class="caption-sub"></p>
+  </footer>
+
+  <!-- Gatilho invisível/minimalista: SÓ aparece se o navegador bloquear o áudio automático -->
+  <div id="tap-to-start" class="tap-to-start hidden" role="button" tabindex="0" aria-label="Iniciar homenagem com som">
+    <div class="tap-orb" aria-hidden="true">
+      <span class="tap-triangle">▶</span>
+    </div>
+    <p class="tap-label">Toque para iniciar com som</p>
+  </div>
+
+  <!-- Scripts (sem bundler: funciona direto no GitHub Pages!) -->
+  <script src="./build/feliz2027.js" onerror="window.__WASM_LOAD_FAILED__ = true;"></script>
+  <script src="./js/engine-bridge.js"></script>
+  <script src="./js/audio-player.js"></script>
+  <script src="./js/media-stage.js"></script>
+  <script src="./js/homenagem.js"></script>
+</body>
+</html>

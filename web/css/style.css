@@ -558,3 +558,31 @@ html, body {
     font-size: 0.72rem;
   }
 }
+
+/* Atalho discreto para escolher destinatário antes de enviar (oculto quando ?para= está no link) */
+.chooser-shortcut {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(244, 193, 82, 0.16);
+}
+
+.chooser-shortcut a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 232, 163, 0.78);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 193, 82, 0.24);
+  background: rgba(244, 193, 82, 0.06);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.chooser-shortcut a:hover {
+  color: #fff8dc;
+  border-color: rgba(244, 193, 82, 0.6);
+  background: rgba(244, 193, 82, 0.14);
+}

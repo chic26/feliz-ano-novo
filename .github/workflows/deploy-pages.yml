@@ -59,6 +59,8 @@ jobs:
           BASE_URL="${BASE_URL%/}"
           sed -i "s|content=\"./\"|content=\"${BASE_URL}/\"|g" web/index.html
           sed -i "s|content=\"./assets/media/og-preview-2027.jpg\"|content=\"${BASE_URL}/assets/media/og-preview-2027.jpg\"|g" web/index.html
+          sed -i "s|content=\"./homenagem.html\"|content=\"${BASE_URL}/homenagem.html\"|g" web/homenagem.html
+          sed -i "s|content=\"./assets/media/og-preview-2027.jpg\"|content=\"${BASE_URL}/assets/media/og-preview-2027.jpg\"|g" web/homenagem.html
 
       - name: Upload web artifact
         uses: actions/upload-pages-artifact@v3

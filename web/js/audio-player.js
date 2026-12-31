@@ -1,9 +1,10 @@
 /*
  * audio-player.js
- * Reproduz um arquivo MP3 local (./assets/audio/musica.mp3) via HTML5 Audio,
- * 100% invisível e compatível com iPhone (Safari) e Android.
- * Se o arquivo ainda não existir ou falhar, ativa a caixa de música suave em
- * Web Audio API como reserva para não deixar a homenagem em silêncio.
+ * Reproduz o arquivo MP3 local (./assets/audio/musica.mp3) via HTML5 Audio,
+ * compatível com iPhone (Safari) e Android.
+ * Diferencia bloqueio de autoplay (NotAllowedError) de erro real de arquivo:
+ * se o navegador bloquear o som sem toque, avisa via callback onBlocked sem
+ * marcar o MP3 como falho — assim o primeiro toque reproduz o MP3 original.
  */
 (function (window) {
   class LocalMusicController {
@@ -12,21 +13,24 @@
       this.startSec = Math.max(0, Number(config.startSec) || 0);
       this.endSec = Number(config.endSec) || 180;
       this.baseVolume = Math.min(1, Math.max(0, config.volume !== undefined ? Number(config.volume) : 0.9));
-      this.shouldLoop = config.loop !== false;
+      this.shouldLoop = config.loop === true;
       this.onStatus = onStatus || (() => {});
 
       this.muted = false;
       this.wantPlay = false;
       this.hasError = false;
+      this.autoplayBlocked = false;
       this.synthTimer = null;
       this.audioCtx = null;
       this._pendingSeek = false;
+      this._endedHandlers = [];
 
       this.audio = new Audio();
       this.audio.preload = 'auto';
       this.audio.loop = this.shouldLoop;
       this.audio.volume = this.baseVolume;
       this.audio.muted = false;
+      this.audio.setAttribute('playsinline', '');
       this.audio.src = this.src;
 
       this.audio.addEventListener('loadedmetadata', () => {
@@ -37,6 +41,7 @@
       });
 
       this.audio.addEventListener('playing', () => {
+        this.autoplayBlocked = false;
         this._stopFallbackSynth();
         this.onStatus('Tocando música de 2027 ♪');
       });
@@ -46,7 +51,10 @@
       });
 
       this.audio.addEventListener('ended', () => {
-        if (!this.shouldLoop) this.onStatus('Trilha concluída');
+        if (!this.shouldLoop) {
+          this.onStatus('Trilha concluída');
+          this._endedHandlers.forEach((fn) => { try { fn(); } catch (e) {} });
+        }
       });
 
       this.audio.addEventListener('timeupdate', () => {
@@ -59,6 +67,7 @@
             this.wantPlay = false;
             this.audio.volume = this.baseVolume;
             this.onStatus('Trecho de 3 min concluído');
+            this._endedHandlers.forEach((fn) => { try { fn(); } catch (e) {} });
           } else if (remaining < 3.0) {
             this.audio.volume = Math.max(0.02, this.baseVolume * (remaining / 3.0));
           } else {
@@ -70,8 +79,14 @@
       this.audio.addEventListener('error', () => {
         this.hasError = true;
         this.onStatus('MP3 não encontrado — usando melodia local');
-        if (this.wantPlay && !this.muted) this._startFallbackSynth();
+        if (this.wantPlay && !this.muted && !this.autoplayBlocked) {
+          this._startFallbackSynth();
+        }
       });
+    }
+
+    onEnded(fn) {
+      if (typeof fn === 'function') this._endedHandlers.push(fn);
     }
 
     _seekToStart() {
@@ -84,29 +99,42 @@
       }
     }
 
-    playFromStart() {
+    // Retorna Promise<'playing' | 'blocked' | 'fallback'>
+    async playFromStart(options = {}) {
+      const allowSynthOnBlock = options.allowSynthOnBlock === true;
       this.wantPlay = true;
       this.audio.volume = this.baseVolume;
       this.audio.muted = this.muted;
 
       if (this.hasError) {
         if (!this.muted) this._startFallbackSynth();
-        return;
+        return 'fallback';
       }
 
       this._seekToStart();
       try {
         const p = this.audio.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {
-            this.hasError = true;
-            this.onStatus('Melodia festiva local ativa');
-            if (this.wantPlay && !this.muted) this._startFallbackSynth();
-          });
+        if (p && typeof p.then === 'function') {
+          await p;
         }
-      } catch (e) {
+        this.autoplayBlocked = false;
+        return 'playing';
+      } catch (err) {
+        const name = err && err.name ? err.name : '';
+        if (name === 'NotAllowedError' || name === 'AbortError') {
+          this.autoplayBlocked = true;
+          this.wantPlay = false;
+          if (allowSynthOnBlock && !this.muted) {
+            this.wantPlay = true;
+            this._startFallbackSynth();
+            return 'fallback';
+          }
+          return 'blocked';
+        }
         this.hasError = true;
+        this.onStatus('Melodia festiva local ativa');
         if (!this.muted) this._startFallbackSynth();
+        return 'fallback';
       }
     }
 
@@ -155,7 +183,6 @@
       } catch (e) {}
     }
 
-    // Caixa de música suave em Web Audio API (fallback caso musica.mp3 ainda não exista)
     _startFallbackSynth() {
       if (this.synthTimer || this.muted) return;
       try {
