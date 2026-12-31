@@ -1,0 +1,181 @@
+{
+  "title": "Feliz Ano Novo 2027",
+  "subtitle": "Uma homenagem especial entre famílias",
+  "sender": "Francisco Gambarra e família",
+  "recipient": "Tiago Sarmento e família",
+  "location": "Vale dos Dinossauros — Sousa, Paraíba",
+  "year": 2027,
+  "durationSec": 180,
+  "music": {
+    "youtubeUrl": "https://youtu.be/70jzXITHH2w?is=LWPylfnI6U5UhZ1E",
+    "youtubeVideoId": "70jzXITHH2w",
+    "title": "Adeus Ano Velho Feliz Ano Novo 2027",
+    "startSec": 0,
+    "endSec": 180
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "startSec": 0,
+      "endSec": 14,
+      "type": "title",
+      "act": "Abertura Celestial",
+      "caption": "Que 2027 ilumine cada passo da nossa caminhada",
+      "sub": "De Francisco Gambarra e família • Para Tiago Sarmento e família"
+    },
+    {
+      "index": 1,
+      "startSec": 14,
+      "endSec": 24,
+      "type": "photo",
+      "src": "./assets/media/fotos/foto_01_ponte_vale.jpg",
+      "act": "Vale dos Dinossauros — Sousa, PB",
+      "caption": "Entre histórias milenares e céu aberto do sertão",
+      "sub": "Uma lembrança inesquecível do Vale dos Dinossauros"
+    },
+    {
+      "index": 2,
+      "startSec": 24,
+      "endSec": 35,
+      "type": "video",
+      "src": "./assets/media/videos/clip_01_pegadas_riacho.webm",
+      "poster": "./assets/media/destaques/cena_02_lajeado_trilhas.jpg",
+      "act": "Vale dos Dinossauros — Sousa, PB",
+      "caption": "Marcas do tempo guardadas em cada rocha e riacho",
+      "sub": "A beleza viva da Paraíba"
+    },
+    {
+      "index": 3,
+      "startSec": 35,
+      "endSec": 45,
+      "type": "photo",
+      "src": "./assets/media/fotos/foto_02_lajeado_fosseis.jpg",
+      "act": "Vale dos Dinossauros — Sousa, PB",
+      "caption": "Onde a terra conta histórias que atravessam gerações",
+      "sub": "Lajeado fóssil em Sousa"
+    },
+    {
+      "index": 4,
+      "startSec": 45,
+      "endSec": 53,
+      "type": "video",
+      "src": "./assets/media/videos/clip_02_vista_passarela.webm",
+      "poster": "./assets/media/destaques/cena_03_passarela_sol.jpg",
+      "act": "Vale dos Dinossauros — Sousa, PB",
+      "caption": "Passarela de encontros sob o sol dourado",
+      "sub": "Paz, luz e renovação"
+    },
+    {
+      "index": 5,
+      "startSec": 53,
+      "endSec": 63,
+      "type": "photo",
+      "src": "./assets/media/fotos/foto_03_passaro_lagoa.jpg",
+      "act": "Natureza Viva",
+      "caption": "Nos pequenos detalhes, a leveza de recomeçar",
+      "sub": "Vida serena à beira d'água"
+    },
+    {
+      "index": 6,
+      "startSec": 63,
+      "endSec": 74,
+      "type": "video",
+      "src": "./assets/media/videos/clip_03_passaro_espelho.webm",
+      "poster": "./assets/media/destaques/cena_04_passaro_espelho.jpg",
+      "act": "Natureza Viva",
+      "caption": "Que 2027 traga serenidade e boas surpresas",
+      "sub": "Um brinde à paz em cada amanhecer"
+    },
+    {
+      "index": 7,
+      "startSec": 74,
+      "endSec": 84,
+      "type": "photo",
+      "src": "./assets/media/destaques/cena_05_pegadas_rocha.jpg",
+      "act": "Trilhas da História",
+      "caption": "Cada passo firme constrói novas memórias",
+      "sub": "Trilha fossilizada no Vale"
+    },
+    {
+      "index": 8,
+      "startSec": 84,
+      "endSec": 96,
+      "type": "video",
+      "src": "./assets/media/videos/clip_04_fosseis_rocha.webm",
+      "poster": "./assets/media/destaques/cena_05_pegadas_rocha.jpg",
+      "act": "Trilhas da História",
+      "caption": "Que o novo ano deixe marcas de alegria e união",
+      "sub": "Caminhos de esperança em 2027"
+    },
+    {
+      "index": 9,
+      "startSec": 96,
+      "endSec": 106,
+      "type": "photo",
+      "src": "./assets/media/fotos/foto_05_riacho_flores.jpg",
+      "act": "Flores do Sertão",
+      "caption": "Que nunca faltem flores no caminho da sua família",
+      "sub": "Saúde, fé e prosperidade"
+    },
+    {
+      "index": 10,
+      "startSec": 106,
+      "endSec": 117,
+      "type": "photo",
+      "src": "./assets/media/destaques/cena_01_panorama_vale.jpg",
+      "act": "Memórias em Família",
+      "caption": "Grandes horizontes esperam por vocês neste novo ano",
+      "sub": "Céu aberto para novos sonhos"
+    },
+    {
+      "index": 11,
+      "startSec": 117,
+      "endSec": 132,
+      "type": "video",
+      "src": "./assets/media/videos/clip_05_vale_e_familia.webm",
+      "poster": "./assets/media/destaques/cena_07_familia_ponte.jpg",
+      "act": "Memórias em Família",
+      "caption": "A maior riqueza são os momentos vividos lado a lado",
+      "sub": "Carinho, sorrisos e gratidão"
+    },
+    {
+      "index": 12,
+      "startSec": 132,
+      "endSec": 141,
+      "type": "photo",
+      "src": "./assets/media/destaques/cena_07_familia_ponte.jpg",
+      "act": "Memórias em Família",
+      "caption": "Que o amor e a harmonia floresçam ainda mais em 2027",
+      "sub": "Para Tiago Sarmento e família"
+    },
+    {
+      "index": 13,
+      "startSec": 141,
+      "endSec": 150,
+      "type": "photo",
+      "src": "./assets/media/fotos/foto_04_passaro_margem.jpg",
+      "act": "Gratidão & Esperança",
+      "caption": "Gratidão por 2026 e fé renovada para 2027",
+      "sub": "Com o carinho da família Gambarra"
+    },
+    {
+      "index": 14,
+      "startSec": 150,
+      "endSec": 162,
+      "type": "photo",
+      "src": "./assets/media/destaques/cena_08_caatinga_sol.jpg",
+      "act": "Grande Final 2027",
+      "caption": "Um novo sol nasce para iluminar grandes conquistas",
+      "sub": "Que Deus abençoe o lar de vocês!"
+    },
+    {
+      "index": 15,
+      "startSec": 162,
+      "endSec": 180,
+      "type": "finale",
+      "act": "Feliz Ano Novo 2027!",
+      "caption": "Saúde, Paz, Amor, União e Prosperidade!",
+      "sub": "Com carinho, Francisco Gambarra e família — para Tiago Sarmento e família"
+    }
+  ]
+}

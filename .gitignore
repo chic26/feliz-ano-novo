@@ -1,0 +1,7 @@
+build/
+build-wasm/
+web/build/feliz2027.js
+web/build/feliz2027.wasm
+.DS_Store
+Thumbs.db
+*.tmp

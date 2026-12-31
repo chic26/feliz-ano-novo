@@ -1,0 +1,218 @@
+/*
+ * main.js
+ * Orquestração automática zero-dúvida da homenagem de Feliz Ano Novo 2027.
+ */
+(async function () {
+  const canvas = document.getElementById('fx-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const welcomeOverlay = document.getElementById('welcome-overlay');
+  const hudBar = document.getElementById('hud-bar');
+  const musicWidget = document.getElementById('music-widget');
+  const musicStatus = document.getElementById('music-status');
+  const engineBadge = document.getElementById('engine-badge');
+  const timeReadout = document.getElementById('time-readout');
+  const progressFill = document.getElementById('progress-fill');
+  const toastEl = document.getElementById('toast');
+
+  const btnStart = document.getElementById('btn-start-auto');
+  const btnPlayPause = document.getElementById('btn-play-pause');
+  const btnMute = document.getElementById('btn-mute');
+  const btnFullscreen = document.getElementById('btn-fullscreen');
+  const btnRestart = document.getElementById('btn-restart');
+  const btnFinaleReplay = document.getElementById('btn-finale-replay');
+
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+  let started = false;
+  let paused = false;
+  let finishedNotified = false;
+  let flowerToggle = true;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  // Carrega configuração central
+  let config;
+  try {
+    const resp = await fetch('./config/tribute_config.json');
+    config = await resp.json();
+  } catch (err) {
+    console.error('Erro ao carregar tribute_config.json', err);
+    showToast('Abra via servidor local (ABRIR_SITE.bat) ou GitHub Pages!');
+    return;
+  }
+
+  function resizeCanvas() {
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(viewW * dpr);
+    canvas.height = Math.floor(viewH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (engine) engine.resize(viewW, viewH);
+  }
+
+  const engine = await window.TributeEngineBridge.loadEngine(viewW, viewH);
+  engineBadge.textContent = engine.label;
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const stage = new window.MediaStage(config.scenes);
+  const music = new window.YouTubeMusicController(config.music, (txt) => {
+    musicStatus.textContent = txt;
+  });
+
+  // Renderizador acelerado por composição aditiva ('lighter') de fogos, flores e estrelas
+  function renderParticles(state) {
+    ctx.clearRect(0, 0, viewW, viewH);
+    const buf = state.buffer;
+    const count = state.particleCount;
+    const stride = state.stride;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (let i = 0; i < count; i++) {
+      const o = i * stride;
+      const x = buf[o];
+      const y = buf[o + 1];
+      const sz = buf[o + 2];
+      const r = Math.round(buf[o + 3] * 255);
+      const g = Math.round(buf[o + 4] * 255);
+      const b = Math.round(buf[o + 5] * 255);
+      const a = buf[o + 6];
+      const kind = buf[o + 7];
+
+      if (a <= 0.01) continue;
+
+      if (kind === 1) {
+        // Pétala luminosa de flor
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((x + y) * 0.02);
+        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, sz * 1.45);
+        grad.addColorStop(0, `rgba(255,252,238,${a.toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(${r},${g},${b},${(a * 0.85).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, sz * 1.4, sz * 0.68, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (kind === 3) {
+        // Foguete ascendente com halo
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, sz * 3.8);
+        grad.addColorStop(0, `rgba(255,255,245,${a.toFixed(3)})`);
+        grad.addColorStop(0.4, `rgba(${r},${g},${b},${(a * 0.7).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, sz * 3.8, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Faísca ou poeira estelar dourada
+        const rad = kind === 2 ? sz * 2.2 : sz * 2.9;
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        grad.addColorStop(0, `rgba(255,252,236,${a.toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(${r},${g},${b},${(a * 0.85).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  let lastTs = performance.now();
+  function frame(ts) {
+    const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+    lastTs = ts;
+
+    engine.update(dt);
+    const state = engine.getState();
+    renderParticles(state);
+
+    if (started) {
+      stage.update(state);
+      timeReadout.textContent = `${formatTime(state.elapsed)} / 03:00`;
+      progressFill.style.width = `${(state.progress * 100).toFixed(2)}%`;
+
+      if (state.finished && !finishedNotified) {
+        finishedNotified = true;
+        showToast('Feliz Ano Novo 2027! ✨');
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Interação: clique/toque em qualquer lugar cria uma flor luminosa + fogos!
+  canvas.addEventListener('pointerdown', (e) => {
+    engine.spawnInteractive(e.clientX, e.clientY, flowerToggle);
+    flowerToggle = !flowerToggle;
+  });
+
+  function startEverything() {
+    started = true;
+    paused = false;
+    finishedNotified = false;
+    welcomeOverlay.classList.add('fade-out');
+    hudBar.classList.remove('hidden');
+    musicWidget.classList.remove('hidden');
+    btnPlayPause.textContent = '⏸ Pausar';
+    engine.restart();
+    stage.reset();
+    music.playFromStart();
+    showToast('Feliz Ano Novo 2027! Clique na tela para lançar flores ✨');
+  }
+
+  btnStart.addEventListener('click', startEverything);
+  btnFinaleReplay.addEventListener('click', startEverything);
+  btnRestart.addEventListener('click', startEverything);
+
+  btnPlayPause.addEventListener('click', () => {
+    if (!started) return;
+    paused = !paused;
+    if (paused) {
+      engine.pause();
+      stage.setPaused(true);
+      music.pause();
+      btnPlayPause.textContent = '▶ Retomar';
+    } else {
+      engine.resume();
+      stage.setPaused(false);
+      music.resume();
+      btnPlayPause.textContent = '⏸ Pausar';
+    }
+  });
+
+  btnMute.addEventListener('click', () => {
+    const isMuted = music.toggleMute();
+    btnMute.textContent = isMuted ? '🔇 Mudo' : '🔊 Som';
+  });
+
+  btnFullscreen.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+})();

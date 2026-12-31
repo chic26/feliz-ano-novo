@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Ano Novo 2027 • Francisco Gambarra → Tiago Sarmento</title>
+  <meta name="description" content="Homenagem especial de Feliz Ano Novo 2027 em C++20/WebAssembly com memórias do Vale dos Dinossauros em Sousa (PB), de Francisco Gambarra e família para Tiago Sarmento e família." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Fundo cinematográfico com luzes auroras -->
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <!-- Palco de fotos e vídeos do Vale dos Dinossauros -->
+  <main id="media-stage" class="media-stage" aria-live="polite">
+    <div id="layer-a" class="media-layer"></div>
+    <div id="layer-b" class="media-layer"></div>
+    <div class="vignette-overlay"></div>
+    <div class="cinema-frame"></div>
+  </main>
+
+  <!-- Canvas de fogos, flores luminosas e estrelas (alimentado pelo motor C++20/WASM) -->
+  <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+  <!-- Cartão de Abertura dentro da sequência (Cena 0: 0s - 14s) -->
+  <section id="title-card-layer" class="story-card hidden">
+    <p class="story-kicker">Sousa, Paraíba • Vale dos Dinossauros</p>
+    <h1 class="story-year">2027</h1>
+    <h2 class="story-script">Feliz Ano Novo</h2>
+    <p class="story-dedication">
+      De <strong>Francisco Gambarra e família</strong><br />
+      para <strong>Tiago Sarmento e família</strong>
+    </p>
+  </section>
+
+  <!-- Cartão do Grande Final (Cena 15: 162s - 180s) -->
+  <section id="finale-card-layer" class="story-card hidden">
+    <p class="story-kicker">Com todo o nosso carinho e gratidão</p>
+    <h1 class="story-year finale-glow">Feliz 2027!</h1>
+    <p class="story-wishes">
+      Que o novo ano traga saúde, paz, luz, proteção divina,<br />
+      alegrias em família e flores em cada novo caminho.
+    </p>
+    <div class="story-signatures">
+      <span>De: <strong>Francisco Gambarra e família</strong></span>
+      <span class="dot">•</span>
+      <span>Para: <strong>Tiago Sarmento e família</strong></span>
+    </div>
+    <button id="btn-finale-replay" class="btn-gold btn-small" type="button">
+      ↺ Assistir Novamente (3 min)
+    </button>
+  </section>
+
+  <!-- Legenda cinematográfica inferior -->
+  <footer id="caption-bar" class="caption-bar hidden">
+    <span id="caption-act" class="caption-act"></span>
+    <p id="caption-main" class="caption-main"></p>
+    <p id="caption-sub" class="caption-sub"></p>
+  </footer>
+
+  <!-- Player do YouTube (miniatura discreta para garantir compatibilidade total de áudio) -->
+  <aside id="music-widget" class="music-widget hidden" aria-label="Música de Ano Novo">
+    <div id="yt-player-slot" class="yt-player-slot"></div>
+    <div class="music-meta">
+      <span class="music-note">♪ Trilha 2027 (3 min)</span>
+      <span id="music-status" class="music-status">Conectando…</span>
+      <a href="https://youtu.be/70jzXITHH2w" target="_blank" rel="noopener noreferrer" class="music-link">Abrir no YouTube</a>
+    </div>
+  </aside>
+
+  <!-- Barra superior discreta com progresso e controles -->
+  <header id="hud-bar" class="hud-bar hidden">
+    <div class="hud-left">
+      <span id="engine-badge" class="engine-badge">Motor C++20</span>
+      <span id="time-readout" class="time-readout">00:00 / 03:00</span>
+    </div>
+    <div class="hud-controls">
+      <button id="btn-play-pause" class="hud-btn" type="button" title="Pausar ou Retomar">⏸ Pausar</button>
+      <button id="btn-mute" class="hud-btn" type="button" title="Ativar ou Silenciar Áudio">🔊 Som</button>
+      <button id="btn-fullscreen" class="hud-btn" type="button" title="Tela Cheia">⛶ Tela Cheia</button>
+      <button id="btn-restart" class="hud-btn" type="button" title="Reiniciar do Zero">↺ Reiniciar</button>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- TELA INICIAL AUTOMÁTICA: UM ÚNICO BOTÃO PARA NÃO TER DÚVIDA -->
+  <section id="welcome-overlay" class="welcome-overlay">
+    <div class="welcome-card">
+      <span class="welcome-pill">✦ Homenagem Especial de Réveillon ✦</span>
+      <h1 class="welcome-title">Feliz Ano Novo <span>2027</span></h1>
+      <p class="welcome-names">
+        De <strong>Francisco Gambarra e família</strong><br />
+        para <strong>Tiago Sarmento e família</strong>
+      </p>
+      <p class="welcome-desc">
+        Uma experiência automática de <strong>3 minutos</strong> com as fotos e vídeos
+        do <strong>Vale dos Dinossauros (Sousa, PB)</strong>, fogos dourados e flores de luz
+        ao som da música de Ano Novo.
+      </p>
+
+      <button id="btn-start-auto" class="btn-gold btn-hero" type="button">
+        <span class="btn-shine" aria-hidden="true"></span>
+        ▶ INICIAR HOMENAGEM 2027
+      </button>
+
+      <div class="welcome-tip">
+        <span>👆 Basta clicar no botão acima — música, vídeos e fogos começam juntos!</span>
+        <span class="welcome-subtip">Durante a apresentação, clique em qualquer lugar da tela para lançar flores luminosas.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast sutil para interações -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (sem bundler obrigatório: funciona direto no GitHub Pages!) -->
+  <script src="./build/feliz2027.js" onerror="window.__WASM_LOAD_FAILED__ = true;"></script>
+  <script src="./js/engine-bridge.js"></script>
+  <script src="./js/youtube-sync.js"></script>
+  <script src="./js/media-stage.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
